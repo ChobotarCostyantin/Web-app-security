@@ -28,6 +28,7 @@ public class WorkerService {
         workers.add(new Worker("1", "John", 30, "Manager", 1000.0));
         workers.add(new Worker("2", "Jane", 25, "Developer", 800.0));
         workers.add(new Worker("3", "Bob", 40, "Designer", 1200.0));
+        repository.deleteAll();
         repository.saveAll(workers);
     }
 
