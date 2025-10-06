@@ -1,11 +1,47 @@
 ### GET ALL WORKERS
 GET http://localhost:8080/api/v1/workers
 Authorization: Basic admin admin
-Accept: application/json
 ###
 
 ### GET ALL WORKERS (bad credentials)
 GET http://localhost:8080/api/v1/workers
 Authorization: Basic admin admin1
-Accept: application/json
+###
+
+### GET ONE WORKER
+GET http://localhost:8080/api/v1/workers/1
+Authorization: Basic admin admin
+###
+
+### CREATE WORKER
+POST http://localhost:8080/api/v1/workers
+Authorization: Basic admin admin
+Content-Type: application/json
+
+{
+  "name": "Alice",
+  "age": 28,
+  "position": "Designer",
+  "salary": 1100.0
+}
+###
+
+### UPDATE WORKER
+PUT http://localhost:8080/api/v1/workers/1
+Authorization: Basic admin admin
+Content-Type: application/json
+
+{
+  "id": "1",
+  "name": "John",
+  "age": 31,
+  "position": "Manager",
+  "salary": 1500.0
+}
+###
+
+### DELETE WORKER
+DELETE http://localhost:8080/api/v1/workers/1
+Authorization: Basic admin admin
+
 ###
