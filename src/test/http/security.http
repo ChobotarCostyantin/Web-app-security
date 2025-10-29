@@ -1,6 +1,6 @@
 ### GET ALL WORKERS
 GET http://localhost:8080/api/v1/workers
-Authorization: Basic admin admin
+Authorization: Basic superadmin superadmin
 ###
 
 ### GET ALL WORKERS (bad credentials)
@@ -10,7 +10,7 @@ Authorization: Basic admin admin1
 
 ### GET ONE WORKER
 GET http://localhost:8080/api/v1/workers/1
-Authorization: Basic admin admin
+Authorization: Basic user user
 ###
 
 ### CREATE WORKER

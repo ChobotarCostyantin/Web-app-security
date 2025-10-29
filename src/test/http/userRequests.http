@@ -1,0 +1,87 @@
+### GET ALL WORKERS (works with all roles)
+GET http://localhost:8080/api/v1/workers
+Authorization: Basic user user
+
+### GET ONE WORKER (works with all roles)
+GET http://localhost:8080/api/v1/workers/1
+Authorization: Basic admin admin
+
+### CREATE WORKER (works with admin and superadmin roles)
+POST http://localhost:8080/api/v1/workers
+Authorization: Basic admin admin
+Content-Type: application/json
+
+{
+  "name": "Alice",
+  "age": 28,
+  "position": "Designer",
+  "salary": 1100.0
+}
+
+### CREATE WORKER (works with admin and superadmin roles)
+POST http://localhost:8080/api/v1/workers
+Authorization: Basic superadmin superadmin
+Content-Type: application/json
+
+{
+  "name": "Denis",
+  "age": 30,
+  "position": "Manager",
+  "salary": 1400.0
+}
+
+### CREATE WORKER (won't work with user role)
+POST http://localhost:8080/api/v1/workers
+Authorization: Basic user user
+Content-Type: application/json
+
+{
+  "name": "Alice",
+  "age": 28,
+  "position": "Designer",
+  "salary": 1100.0
+}
+
+### UPDATE WORKER (works with admin and superadmin roles)
+PUT http://localhost:8080/api/v1/workers/1
+Authorization: Basic admin admin
+Content-Type: application/json
+
+{
+  "name": "John",
+  "age": 31,
+  "position": "Manager",
+  "salary": 1500.0
+}
+
+### UPDATE WORKER (works with admin and superadmin roles)
+PUT http://localhost:8080/api/v1/workers/1
+Authorization: Basic superadmin superadmin
+Content-Type: application/json
+
+{
+  "name": "John",
+  "age": 32,
+  "position": "Manager",
+  "salary": 2000.0
+}
+
+### UPDATE WORKER (won't work with user role)
+PUT http://localhost:8080/api/v1/workers/1
+Authorization: Basic user user
+Content-Type: application/json
+
+{
+  "name": "John",
+  "age": 31,
+  "position": "Manager",
+  "salary": 1500.0
+}
+
+### DELETE WORKER (works only with superadmin role)
+DELETE http://localhost:8080/api/v1/workers/1
+Authorization: Basic superadmin superadmin
+
+### DELETE WORKER (won't work with any role except superadmin)
+DELETE http://localhost:8080/api/v1/workers/2
+Authorization: Basic user user

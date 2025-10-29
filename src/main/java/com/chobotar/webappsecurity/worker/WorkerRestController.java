@@ -48,4 +48,12 @@ public class WorkerRestController {
         service.update(id, worker);
     }
 
+    @GetMapping("/hello/admin")
+    public String helloAdmin() { return "Hello, admin!"; }
+
+    @GetMapping("/hello/user")
+    public String helloUser() { return "Hello, user!"; }
+
+    @GetMapping("/hello/superadmin")
+    public String helloSuperadmin() { return "Hello, superadmin!"; }
 }
