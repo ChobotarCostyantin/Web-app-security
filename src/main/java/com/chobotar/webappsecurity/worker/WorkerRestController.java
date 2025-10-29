@@ -10,9 +10,8 @@ package com.chobotar.webappsecurity.worker;
 */
 
 import lombok.AllArgsConstructor;
-import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -24,36 +23,55 @@ public class WorkerRestController {
     private final WorkerService service;
 
     @GetMapping
+    @PreAuthorize("hasAnyRole('USER', 'ADMIN', 'SUPERADMIN')")
     public List<Worker> getWorkers() {
         return service.getAll();
     }
 
     @GetMapping("/{id}")
+    @PreAuthorize("hasAnyRole('USER', 'ADMIN', 'SUPERADMIN')")
     public Worker getOneWorker(@PathVariable String id) {
         return service.getById(id);
     }
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('SUPERADMIN')")
     public void deleteWorker(@PathVariable String id) {
         service.deleteById(id);
     }
 
     @PostMapping
+    @PreAuthorize("hasAnyRole('ADMIN', 'SUPERADMIN')")
     public void createWorker(@RequestBody Worker worker) {
         service.create(worker);
     }
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ADMIN', 'SUPERADMIN')")
     public void updateWorker(@PathVariable String id, @RequestBody Worker worker) {
         service.update(id, worker);
     }
 
     @GetMapping("/hello/admin")
-    public String helloAdmin() { return "Hello, admin!"; }
+    @PreAuthorize("hasRole('ADMIN')")
+    public String helloAdmin() {
+        return "Hello, admin!";
+    }
 
     @GetMapping("/hello/user")
-    public String helloUser() { return "Hello, user!"; }
+    @PreAuthorize("hasRole('USER')")
+    public String helloUser() {
+        return "Hello, user!";
+    }
 
     @GetMapping("/hello/superadmin")
-    public String helloSuperadmin() { return "Hello, superadmin!"; }
+    @PreAuthorize("hasRole('SUPERADMIN')")
+    public String helloSuperadmin() {
+        return "Hello, superadmin!";
+    }
+
+    @GetMapping("/hello/stranger")
+    public String helloStranger() {
+        return "Hello, stranger!";
+    }
 }

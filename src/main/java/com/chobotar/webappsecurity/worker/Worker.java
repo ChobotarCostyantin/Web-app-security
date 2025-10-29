@@ -12,8 +12,6 @@ package com.chobotar.webappsecurity.worker;
 import lombok.*;
 import org.springframework.data.annotation.Id;
 
-import java.time.LocalDateTime;
-
 
 @Data
 @Getter
@@ -22,7 +20,7 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 @Builder
 @ToString
-public class Worker {
+public class Worker extends AuditMetaData {
 
     @Id
     private String id;

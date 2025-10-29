@@ -85,3 +85,7 @@ Authorization: Basic superadmin superadmin
 ### DELETE WORKER (won't work with any role except superadmin)
 DELETE http://localhost:8080/api/v1/workers/2
 Authorization: Basic user user
+
+### GET HELLO STRANGER (works with all roles)
+GET http://localhost:8080/api/v1/workers/hello/stranger
+Authorization: Basic superadmin superadmin
