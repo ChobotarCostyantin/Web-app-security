@@ -129,4 +129,5 @@ public class AccessTests {
         mockMvc.perform(delete("/api/v1/workers/1"))
                 .andExpect(status().isOk());
     }
+
 }
